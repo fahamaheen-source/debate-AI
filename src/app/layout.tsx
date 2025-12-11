@@ -4,9 +4,9 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'Debate Devil',
+  title: 'Debate with an AI Advocate',
   description:
-    'Practice debates, get AI feedback, and improve your communication skills.',
+    'Challenge an AI in a battle of wits. Present your arguments and see if you can win the debate.',
 };
 
 export default function RootLayout({

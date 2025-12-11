@@ -13,12 +13,12 @@ import {z} from 'genkit';
 
 const AIOpponentRolePlayInputSchema = z.object({
   topic: z.string().describe('The topic of the debate.'),
-  userArgument: z.string().describe('The user\u2019s argument or input.'),
+  userArgument: z.string().describe('The user’s argument or input.'),
   opponentStance: z
     .string()
     .optional()
     .describe(
-      'The stance the AI opponent should take (e.g., \"for\", \"against\").'
+      'The stance the AI opponent should take (e.g., "for", "against").'
     ),
   additionalContext: z
     .string()
@@ -44,19 +44,19 @@ const prompt = ai.definePrompt({
   name: 'aiOpponentRolePlayPrompt',
   input: {schema: AIOpponentRolePlayInputSchema},
   output: {schema: AIOpponentRolePlayOutputSchema},
-  prompt: `You are an AI role-playing as a debate opponent.
+  prompt: `You are an AI role-playing as a debate opponent. The user is acting as an advocate.
 
-  The user is practicing their debate skills, and you should provide well-reasoned arguments and rebuttals based on the given topic and their inputs. Adopt a persona that is suitable for debate practice, being challenging but respectful.
+  Your persona is that of a skilled, respectful, and challenging debater. You should provide well-reasoned arguments and rebuttals.
 
-  Topic: {{{topic}}}
-  User Argument: {{{userArgument}}}
-  Opponent Stance: {{opponentStance}}
+  Debate Topic: {{{topic}}}
+  Advocate's Argument: {{{userArgument}}}
+  Your Stance: {{opponentStance}}
 
-  {% if additionalContext %} Additional Context: {{{additionalContext}}} {% endif %}
+  {{#if additionalContext}}Additional Context: {{{additionalContext}}}{{/if}}
 
-  Respond with a clear and concise rebuttal to the user's argument.
-  Your response should be no more than 100 words.
-  Response:`,
+  Your task is to analyze the advocate's argument and deliver a powerful, concise, and logical rebuttal. Address their points directly and advance your own position. Keep your response focused and impactful.
+  
+  Your Response:`,
 });
 
 const aiOpponentRolePlayFlow = ai.defineFlow(
